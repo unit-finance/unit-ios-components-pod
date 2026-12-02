@@ -4,6 +4,7 @@
 //
 
 #import <Foundation/Foundation.h>
+#import <UIKit/UIKit.h>
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -27,6 +28,9 @@ typedef NS_ENUM(NSInteger, UNPushProvisioningErrorCode) {
 
 + (void)startCardProvisioningWithCardId:(NSString *)cardId
                              completion:(void (^)(NSInteger status, NSError * _Nullable error))completion;
+
+/// The SDK's Add to Wallet button, or nil when the SDK is not linked or predates it.
++ (nullable UIView *)addToWalletButtonWithOnTap:(void (^)(void))onTap NS_SWIFT_NAME(addToWalletButton(onTap:));
 
 @end
 
